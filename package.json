@@ -1,0 +1,26 @@
+{
+  "name": "secret-scan",
+  "version": "1.0.0",
+  "description": "Scan files and git history for accidentally committed secrets — API keys, tokens, passwords — zero dependencies",
+  "bin": {
+    "secret-scan": "./bin/secret-scan.js"
+  },
+  "keywords": [
+    "security",
+    "secrets",
+    "credentials",
+    "api-key",
+    "scanner",
+    "cli",
+    "developer-tools",
+    "git",
+    "leaks"
+  ],
+  "author": "Rushabh Shah",
+  "license": "MIT",
+  "engines": { "node": ">=14" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rushabh5000/secret-scan"
+  }
+}
