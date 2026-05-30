@@ -1,9 +1,9 @@
 {
-  "name": "secret-scan",
+  "name": "@lowdep/secret-scan",
   "version": "1.0.0",
   "description": "Scan files and git history for accidentally committed secrets — API keys, tokens, passwords — zero dependencies",
   "bin": {
-    "secret-scan": "./bin/secret-scan.js"
+    "secret-scan": "bin/secret-scan.js"
   },
   "keywords": [
     "security",
@@ -30,8 +30,18 @@
   "engines": {
     "node": ">=14"
   },
+  "files": [
+    "bin/"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rushabh5000/secret-scan"
+    "url": "git+https://github.com/Rushabh5000/secret-scan.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Rushabh5000/secret-scan/issues"
+  },
+  "homepage": "https://github.com/Rushabh5000/secret-scan#readme",
+  "publishConfig": {
+    "access": "public"
   }
 }
