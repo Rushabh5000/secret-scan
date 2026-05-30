@@ -14,11 +14,22 @@
     "cli",
     "developer-tools",
     "git",
-    "leaks"
+    "leaks",
+    "secret scanner",
+    "credential leak",
+    "api key detection",
+    "gitleaks alternative",
+    "trufflehog alternative",
+    "detect secrets",
+    "password scan",
+    "aws key",
+    "zero dependencies"
   ],
   "author": "Rushabh Shah",
   "license": "MIT",
-  "engines": { "node": ">=14" },
+  "engines": {
+    "node": ">=14"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Rushabh5000/secret-scan"
