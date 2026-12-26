@@ -3,7 +3,7 @@
 
 const fs   = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { spawnSync } = require('child_process');
 
 const VERSION = '1.0.0';
 
@@ -170,11 +170,13 @@ function scanGitHistory(repoDir, maxCommits = 100) {
   let scanned = 0;
 
   try {
-    // Get list of recent commits
-    const log = execSync(
-      `git log --oneline -${maxCommits} --format="%H"`,
+    // Get list of recent commits (array args — never a shell string, even though
+    // maxCommits is currently always the hardcoded default)
+    const logR = spawnSync(
+      'git', ['log', '--oneline', `-${Math.max(1, parseInt(maxCommits, 10) || 100)}`, '--format=%H'],
       { cwd: repoDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
-    ).trim();
+    );
+    const log = logR.status === 0 ? (logR.stdout || '').trim() : '';
 
     if (!log) return { findings: all, scanned };
     const hashes = log.split('\n').filter(Boolean);
@@ -182,9 +184,11 @@ function scanGitHistory(repoDir, maxCommits = 100) {
     for (const hash of hashes) {
       let diff;
       try {
-        diff = execSync(`git show ${hash} --diff-filter=A -U0 --format=""`,
+        const r = spawnSync('git', ['show', hash, '--diff-filter=A', '-U0', '--format='],
           { cwd: repoDir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
         );
+        if (r.status !== 0) continue;
+        diff = r.stdout || '';
       } catch { continue; }
 
       scanned++;

@@ -1,6 +1,6 @@
 {
   "name": "@lowdep/secret-scan",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Scan files and git history for accidentally committed secrets — API keys, tokens, passwords — zero dependencies",
   "bin": {
     "secret-scan": "bin/secret-scan.js"
